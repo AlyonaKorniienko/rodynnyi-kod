@@ -348,6 +348,24 @@ button{font-family:inherit;color:inherit;cursor:pointer;border:0;background:none
 .pkb:hover{background:rgba(255,255,255,.2)}.pkb.ok{background:rgba(76,220,138,.3);border-color:#7affb6}.pkb.no{background:rgba(255,61,154,.35);border-color:var(--pink)}
 .qt{max-width:520px;margin:6px auto 0;padding:10px 16px;border-radius:12px;background:rgba(14,6,30,.7);border:1px solid var(--teal);color:#fff;font-size:15px;line-height:1.4;text-align:center}
 .say .bub .rr,.say .bub span{display:block}
+
+/* ===== правки 2: екрани прокручуються, герой повністю, обкладинка місії ===== */
+#sChar,#sBrief,#sZone{overflow-y:auto;overflow-x:hidden;justify-content:safe center;-webkit-overflow-scrolling:touch}
+.herocard{width:min(270px,27vh,60vw);min-width:150px}
+.herocard .im{aspect-ratio:3/4;background-size:contain;background-position:center bottom;background-repeat:no-repeat}
+.herocard .tx{padding:8px 12px}
+.herocard .hname{font-size:clamp(14px,2.4vh,20px)}
+.charrow{gap:16px}
+.perkpanel{padding:12px 18px}
+.perkpanel .pr2{padding:8px 12px}
+.modal{width:min(900px,100%,max(480px,78vh))}
+.scene{height:auto;aspect-ratio:16/9;max-height:30vh;background-size:cover;background-position:center top}
+.scene::after{background:linear-gradient(180deg,transparent 55%,rgba(12,5,26,.92))}
+.scene .ti{padding:8px 18px}
+.scene .ti h3{font-size:clamp(18px,3.4vw,30px)}
+.scene .big{font-size:clamp(46px,9vh,100px)}
+.body{padding:12px 18px 16px}
+@media(max-width:700px){.modal{width:100%}.scene{max-height:26vh}.body{padding:10px 14px 14px}.gm{gap:8px}}
 </style>
 </head>
 <body>
@@ -589,12 +607,12 @@ const M=[
            ['А де гілки?','grat','Он там, біля дверей. Принеси, а я розкажу, чому зелень приносить життя.']],
   how:'Прикрась хату: тапни <b>всі 6 місць</b>.'},
  {id:'sunday',z:'season',e:'🍽️',t:'Недільна вечеря',who:'Вся родина',av:'🍽️',place:'Вдома, за великим столом',game:'pair',leaves:[],stats:{grat:10,ear:10},item:['🍽️','Серветка з вечері'],
-  npc:'Неділя. За великим столом бабуся Оля, дідусь Вітя, мама, тато, Даня і ти. Місце Андрія теж накрите: він на службі, але думками з нами. Згадай, хто що любить казати.',
+  npc:'Неділя. За великим столом бабуся Оля, дідусь Вітя, дядя Андрій і ти. Згадай, хто що любить казати.',
   replies:[['Це легко!','res','Тоді вперед! Фрази в нашій родині знає кожен.'],
            ['Підкажіть!','ear','Прислухайся: у кожного своя улюблена фраза. Згадай, хто що любить казати.'],
            ['Я знаю всіх','grat','Тоді вгадуй! Нам дуже приємно, коли про нас пам’ятають.']],
   how:'З’єднай <b>фразу</b> з тим, хто її каже.',
-  pair:{L:[['d','«Не той багатий, хто має багато грошей, а той, хто має добру сім’ю»'],['t','«Не здаємося — прорвемося»'],['m','«Все буде добре! Мама сказала!»']],R:[['d','Дідусь Вітя'],['t','Тато'],['m','Мама']]}}
+  pair:{L:[['d','«Не той багатий, хто має багато грошей, а той, хто має добру сім’ю»'],['a','«Завжди прийду на допомогу і захищу»'],['o','«Дякувати треба за кожен день»']],R:[['d','Дідусь Вітя'],['a','Дядя Андрій'],['o','Бабуся Оля']]}}
 ];
 const BRIEF='Родинний код зламано: дерево засохло. Людина без родоводу, як дерево без коріння: не росте й не цвіте. Пройди місії, поверни 16 листків, і код розблокується. Рівні відкриваються по порядку: Дім → Робочі зміни → Машина часу.';
 
@@ -881,8 +899,8 @@ function openTree(){endGame();closeOverlay();$('#treeTitle').textContent='Род
 /* ---------------- КІНО-СЦЕНИ (інтро й аутро) ---------------- */
 const INTRO=[
  {img:'intro-1',e:'💻',cap:'Київ. Пізній вечір.',beats:[
-   {who:'Тимофій',p:'p-me',av:'🧑',t:'Нам задали проєкт про родовід. А я навіть не знаю, з чого почати.'},
-   {who:'Тимофій',p:'p-me',av:'🧑',t:'Хто вони, мої предки? Що вони пройшли? І чому це має бути цікаво?'}]},
+   {who:'Тимофій',p:'p-me',av:'🧑',t:'Я вирішив і в цьому році опрацювати проєкт «Родовід», але знову думаю, з чого почати.'},
+   {who:'Тимофій',p:'p-me',av:'🧑',t:'Це київський конкурс для школярів з усіх шкіл. Хто вони, мої предки? Що вони пройшли?'}]},
  {img:'intro-2',e:'👩',beats:[
    {who:'Мама',p:'p-mama',av:'👩',t:'Тримай. Це кулон-листок. Кожен листок на нашому дереві — це хтось із нас.'},
    {who:'Мама',p:'p-mama',av:'👩',t:'Вони не просто імена. Це наші люди, і в кожного є чому повчитись.'},
