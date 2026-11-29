@@ -368,6 +368,12 @@ button{font-family:inherit;color:inherit;cursor:pointer;border:0;background:none
 @media(max-width:700px){.modal{width:100%}.scene{max-height:26vh}.body{padding:10px 14px 14px}.gm{gap:8px}}
 #av.hasimg{font-size:0;color:transparent;text-shadow:none}
 .rp .bn.off{opacity:.5;filter:grayscale(1)}
+
+.ledger{display:grid;grid-template-columns:1fr 1fr;gap:8px;width:min(560px,96%);margin:0 auto}
+.lrow{display:flex;gap:10px;align-items:center;justify-content:center;padding:10px 8px;border-radius:10px;border:2px solid #fff4;background:linear-gradient(180deg,#2a1260,#0d2a4a);color:#fff;font:600 16px/1.2 inherit;cursor:pointer}
+.lrow .ln{opacity:.55;font-size:12px}.lrow b{color:#ffd23f}
+.lrow.bad{border-color:#ff9a3c;background:#5a2a10;box-shadow:0 0 14px #ff9a3c88}.lrow.bad b{text-decoration:line-through;color:#ff9a3c}
+.lrow.no{animation:shake .4s;border-color:var(--pink)}
 </style>
 </head>
 <body>
@@ -492,7 +498,7 @@ const LEAVES=[
  {id:'mama',n:'Мама',p:'«Все буде добре! Мама сказала!»'},
  {id:'danya',n:'Брат Данило (Даня)',p:'Футбол, маркетинг, ігри та кіно'},
  {id:'andriy',n:'Дядя Андрій',p:'Брат мами, завжди за недільним столом'},
- {id:'olya',n:'Бабуся Оля',p:'Передовик заводу. Вчить дякувати за кожен день'},
+ {id:'olya',n:'Бабуся Оля',p:'Бухгалтер на фенольному заводі. Вчить дякувати за кожен день'},
  {id:'vitya',n:'Дідусь Вітя',p:'«Не той багатий, хто має багато грошей, а той, хто має добру сім’ю»'},
  {id:'natasha',n:'Бабуся Наташа',p:'Лаборантка на Маргариновому заводі'},
  {id:'valera',n:'Дідусь Валерій',p:'Рятувальник на шахті'},
@@ -541,12 +547,12 @@ const M=[
            ['Чим тобі допомогти?','grat','Збери мені посилку з дому: щоб було тепло й відчувалось, що ви поруч. Це дуже допомагає. Дякую тобі, мій хороший.']],
   how:'Збери посилку для Андрія: обери <b>5 речей</b>, які справді потрібні на службі. Зайве не клади.',
   pick:{good:[['🧦','Теплі шкарпетки'],['✉️','Лист і малюнок від родини'],['🍪','Домашнє печиво'],['🔋','Павербанк'],['🔦','Ліхтарик']],bad:[['🎮','Приставка'],['🧸','Величезний ведмідь'],['🎈','Повітряні кульки'],['🍦','Морозиво (розтане)']]}},
- {id:'olya',z:'work',e:'🏭',t:'Передовики',who:'Бабуся Оля',av:'👵',place:'Фенольний завод · спогад',game:'anom',leaves:['olya'],stats:{grat:25},item:['🏅','Вимпел'],
-  npc:'Тимофію, на заводі я була передовиком. Але головне — дякувати за кожен день.',
-  replies:[['Бабусю, я все помічу!','hands','Я знала, що помітиш. Увага до дрібниць — це половина успіху.'],
-           ['А що тут не так?','ear','Подивись уважно на лінію: щось стоїть не на своєму місці. Знайдеш три — розкажу, за що я дякую щодня.'],
+ {id:'olya',z:'work',e:'🏭',t:'Бухгалтерія',who:'Бабуся Оля',av:'👵',place:'Бухгалтерія фенольного заводу · спогад',game:'ledger',leaves:['olya'],stats:{grat:25},item:['🧮','Рахівниця'],
+  npc:'Тимофію, на фенольному заводі я працювала бухгалтером. Цифри люблять точність. А ще головне — дякувати за кожен день.',
+  replies:[['Бабусю, я все перевірю!','hands','Я знала, що перевіриш. Увага до дрібниць — це половина успіху.'],
+           ['А що тут не так?','ear','Подивись уважно на рахунки: десь сума не сходиться. Знайдеш три помилки — розкажу, за що я дякую щодня.'],
            ['Розкажи ще','grat','Тоді слухай: щоранку я записую три речі, за які вдячна. Навіть дрібні. Це змінює весь день.']],
-  how:'Знайди <b>3 деталі</b>, які не на своєму місці на лінії.'},
+  how:'Перевір рахунки й знайди <b>3 помилки</b>: рядки, де сума пораховано неправильно.'},
  {id:'vitya',z:'work',e:'🔧',t:'Золоті руки',who:'Дідусь Вітя',av:'👴',place:'Майстерня',game:'order',leaves:['vitya'],stats:{hands:25},item:['🔧','Гайковий ключ'],
   npc:'Працювати треба не лише головою, а й руками. Збери механізм по порядку.',
   replies:[['Я спробую!','res','Спробуй. Хто пробує, той вчиться. А ще пам’ятай: не той багатий, хто має багато грошей, а той, хто має добру сім’ю.'],
@@ -789,6 +795,15 @@ const GAMES={
   box.innerHTML=`<svg id="fs" viewBox="0 0 700 270" style="width:min(640px,96%);border:2px solid #fff4;border-radius:12px;background:linear-gradient(180deg,#2a1260,#0d2a4a)"><rect x="20" y="130" width="660" height="10" fill="#ffffff22"/><rect x="20" y="238" width="660" height="10" fill="#ffffff22"/>${fl}</svg><div class="hint" id="ah">Знайдено 0 / 3</div><div class="chips" id="ch"></div>`;
   $$('#fs .fl').forEach(g=>g.onclick=()=>{if(g.dataset.d)return;if(bad.includes(+g.dataset.i)){g.dataset.d=1;g.style.filter='drop-shadow(0 0 12px #fff)';found++;sfx.ok();$('#ah').textContent='Знайдено '+found+' / 3';if(found===3)gratitude()}else{ctx.hurt(4)}});
   function gratitude(){$('#fs').style.display='none';$('#ah').textContent='Щоденник вдячності: обери три «дякую»';const ch=$('#ch');let sel=0;
+    ['Дякую за ранок','Дякую за їжу','Дякую за родину','Дякую за теплу хату','Дякую за друзів','Дякую за здоров’я'].forEach(t=>{const c=el('button','chip',t);c.onclick=()=>{if(c.classList.contains('sel'))return;c.classList.add('sel');sfx.leaf();if(++sel===3)ctx.win()};ch.appendChild(c)})}},
+
+ ledger(ctx){const box=ctx.box;let found=0;
+  const rows=[[120,80,200,1],[45,30,85,0],[310,90,400,1],[64,36,110,0],[205,95,300,1],[18,27,45,1],[150,175,335,0],[500,250,750,1]];
+  box.innerHTML=`<div class="ledger" id="lg">${rows.map((r,i)=>`<button class="lrow" data-i="${i}"><span class="ln">${i+1}</span><span>${r[0]} + ${r[1]}</span><span>=</span><b>${r[2]}</b></button>`).join('')}</div><div class="hint" id="ah">Знайдено 0 / 3</div><div class="chips" id="ch"></div>`;
+  $$('#lg .lrow').forEach(b=>b.onclick=()=>{if(b.dataset.d)return;const r=rows[+b.dataset.i];
+    if(!r[3]){b.dataset.d=1;b.classList.add('bad');found++;sfx.ok();$('#ah').textContent='Знайдено '+found+' / 3';if(found===3)gratitude()}
+    else{b.classList.add('no');setTimeout(()=>b.classList.remove('no'),500);ctx.hurt(4);toast('Тут усе сходиться')}});
+  function gratitude(){$('#lg').style.display='none';$('#ah').textContent='Щоденник вдячності: обери три «дякую»';const ch=$('#ch');let sel=0;
     ['Дякую за ранок','Дякую за їжу','Дякую за родину','Дякую за теплу хату','Дякую за друзів','Дякую за здоров’я'].forEach(t=>{const c=el('button','chip',t);c.onclick=()=>{if(c.classList.contains('sel'))return;c.classList.add('sel');sfx.leaf();if(++sel===3)ctx.win()};ch.appendChild(c)})}},
 
  order(ctx){const m=ctx.m,box=ctx.box;let next=0;const items=m.order.map((t,i)=>({t,i}));
