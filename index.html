@@ -999,7 +999,7 @@ $('#imgPick').onchange=e=>{let n=0;[...e.target.files].forEach(f=>{if(!/^image\/
   if(curScreen==='sTree')renderTree(!!S.finalDone);
   if(curScreen==='sMap')renderMap()}}
 setBg($('#av'),'images/p-me.jpg');
-load();renderHud();setupStart();startLoad();
+load();renderHud();setupStart();setScene(['load']);startLoad();
 </script>
 </body>
 </html>
