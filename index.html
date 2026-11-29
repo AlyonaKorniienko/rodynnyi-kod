@@ -367,6 +367,7 @@ button{font-family:inherit;color:inherit;cursor:pointer;border:0;background:none
 .body{padding:12px 18px 16px}
 @media(max-width:700px){.modal{width:100%}.scene{max-height:26vh}.body{padding:10px 14px 14px}.gm{gap:8px}}
 #av.hasimg{font-size:0;color:transparent;text-shadow:none}
+.rp .bn.off{opacity:.5;filter:grayscale(1)}
 </style>
 </head>
 <body>
@@ -726,7 +727,7 @@ function openMission(m){
   if(NPCAV[m.id])setAv(mb.querySelector('.say .av'),NPCAV[m.id]);
   typewrite($('#line'),m.npc,()=>{m.replies.forEach(([t,s,r],i)=>{
     const done=S.bonus[m.id];
-    const b=el('button','rp',`<span class="rt">${t}</span>${done?'':`<span class="bn">+2 ${STATNAME[s]}</span>`}`);
+    const b=el('button','rp',`<span class="rt">${t}</span><span class="bn${done?' off':''}"${done?' title="Бонус за цю місію вже отримано"':''}>${done?'✓ ':''}+2 ${STATNAME[s]}</span>`);
     b.style.animationDelay=i*.1+'s';
     b.onclick=()=>{sfx.click();rps.innerHTML='';
       const my=el('div','say you',`<div class="av">🧑</div><div class="bub"><b>Тимофій</b><span>${t}</span></div>`);
