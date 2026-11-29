@@ -714,6 +714,7 @@ function openOverlay(html){const o=$('#overlay');o.innerHTML=html;o.classList.ad
 function closeOverlay(){const o=$('#overlay');o.classList.remove('on');setTimeout(()=>{if(!o.classList.contains('on'))o.innerHTML=''},350)}
 function endGame(){if(S.cleanup){try{S.cleanup()}catch(e){}S.cleanup=null}}
 function setAv(node,key,fb){probe('images/'+key,u=>{node.style.background=`url("${u}") center 18%/cover no-repeat`;node.textContent=''},()=>{if(fb)setAv(node,fb)})}
+const NPCAV={tato:'p-tato',mama:'p-mama',danya:'p-danya',andriy:'p-andriy',olya:'p-olya',vitya:'p-vitya',natasha:'p-natasha',valera:'p-valera',lyuba:'p-lyuba',nina:'p-nina',valent:'p-valent',galya:'p-galya',xmas:'p-vitya',green:'p-mama'};
 function bonus(m,s){if(S.bonus[m.id])return;S.bonus[m.id]=s;S.stats[s]=Math.min(100,S.stats[s]+2);sfx.leaf();renderHud();toast('+2 '+STATNAME[s]+' за відповідь');save()}
 function openMission(m){
   endGame();
@@ -722,6 +723,7 @@ function openMission(m){
   const mb=$('#mb');
   mb.innerHTML=`<div class="say"><div class="av">${m.av}</div><div class="bub"><b>${m.who}</b><span id="line"></span></div></div><div class="replies" id="rps"></div>`;
   const rps=$('#rps');
+  if(NPCAV[m.id])setAv(mb.querySelector('.say .av'),NPCAV[m.id]);
   typewrite($('#line'),m.npc,()=>{m.replies.forEach(([t,s,r],i)=>{
     const done=S.bonus[m.id];
     const b=el('button','rp',`<span class="rt">${t}</span>${done?'':`<span class="bn">+2 ${STATNAME[s]}</span>`}`);
@@ -731,7 +733,7 @@ function openMission(m){
       mb.insertBefore(my,rps);setAv(my.querySelector('.av'),'p-me','hero');
       bonus(m,s);
       const npc=el('div','say',`<div class="av">${m.av}</div><div class="bub"><b>${m.who}</b><span class="rr"></span></div>`);
-      mb.insertBefore(npc,rps);mb.scrollTop=mb.scrollHeight;
+      mb.insertBefore(npc,rps);if(NPCAV[m.id])setAv(npc.querySelector('.av'),NPCAV[m.id]);mb.scrollTop=mb.scrollHeight;
       typewrite(npc.querySelector('.rr'),r,()=>{const g=el('button','btn','<span>Почати місію</span>');g.style.margin='10px 0 0 58px';g.onclick=()=>{sfx.click();startGame(m)};rps.appendChild(g);mb.scrollTop=mb.scrollHeight})};
     rps.appendChild(b)});mb.scrollTop=mb.scrollHeight});
   const cl=el('button','btn ghost','<span>✕ На карту</span>');cl.style.cssText='position:absolute;right:16px;top:14px;z-index:5;padding:8px 18px;font-size:12px';cl.onclick=()=>{endGame();closeOverlay()};$('.modal').appendChild(cl);
