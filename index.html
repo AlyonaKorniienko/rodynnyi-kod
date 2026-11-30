@@ -381,6 +381,12 @@ button{font-family:inherit;color:inherit;cursor:pointer;border:0;background:none
 .gbtn.used{opacity:.25;pointer-events:none}.gbtn.no{animation:shake .4s}
 .gr.spin{animation:gspin 3s linear infinite}@keyframes gspin{to{transform:rotate(360deg)}}
 @keyframes ring{25%{transform:rotate(-14deg)}75%{transform:rotate(14deg)}}#bell text{transform-box:fill-box;transform-origin:50% 10%}
+.chqs{display:flex;flex-direction:column;gap:10px;width:min(560px,96%)}
+.chq{display:flex;align-items:center;gap:12px;padding:10px 12px;border:1px solid var(--line);background:#ffffff10;border-radius:10px;text-align:left}
+.chq .chn{font-family:var(--title);color:var(--yellow);font-size:24px;min-width:24px}
+.chq .cht{flex:1;font-size:15px;line-height:1.35}
+.chq.good{border-color:var(--teal);background:rgba(45,226,208,.18);box-shadow:0 0 14px #2de2d055}
+.chq .wh{flex-direction:row;gap:6px}.chq .wh [data-dn]{order:0}.chq .wh .d{order:1;width:46px;height:46px;font-size:30px}.chq .wh [data-u]{order:2}.chq .wh button{width:40px;height:40px;font-size:16px}
 </style>
 </head>
 <body>
@@ -584,7 +590,7 @@ const M=[
            ['А я зможу повернутись?','ear','Звісно. Годинник завжди приведе назад, до тих, хто тебе чекає.'],
            ['Я готовий','grat','Тоді вперед. Вони тебе чекають, і їм буде приємно, що ти прийшов.']],
   how:'Тапни по годиннику <b>5 разів</b>.'},
- {id:'lyuba',z:'time',e:'🍦',t:'Морозиво для колгоспу',who:'Прабабуся Люба і прадід Іван',av:'👵',place:'Молокозавод і колгосп',game:'ice',leaves:['lyuba','ivan'],stats:{hands:15,grat:10},item:['🍦','Вафельний ріжок'],legend:true,need:'tm',
+ {id:'lyuba',z:'time',e:'🍦',t:'Морозиво для колгоспу',who:'Прабабуся Люба і прадід Іван',av:'👵',place:'Молокозавод і колгосп',game:'ice',leaves:['lyuba','ivan'],stats:{hands:15,grat:10},item:['🍦','Вафельний ріжок'],need:'tm',
   npc:'Тримай ріжок, онуку! Весь колгосп чекає на морозиво. Голова колгоспу вже питав.',
   replies:[['Я допоможу!','hands','Золота дитина! Допомога в роботі — найкраща подяка.'],
            ['А з чим морозиво?','ear','З вершками й любов’ю! Рецепт простий: добре молоко й добрі руки.'],
@@ -596,18 +602,18 @@ const M=[
            ['Тут трохи темно…','ear','Темно, але світло з тобою. Йди повільно, а лампа покаже шлях.'],
            ['Йду за світлом','grat','Правильно. Світло веде того, хто довіряє йому й собі.']],
   how:'Виведи Тимофія з лабіринту. <b>Стрілки / WASD</b> або кнопки внизу. Бачиш лише світло лампи.'},
- {id:'valent',z:'time',e:'🧰',t:'Скриня на горищі',who:'Прабабуся Валентина і прадід Микола',av:'🧓',place:'Горище · легенда',game:'chest',code:[3,3,1],hint:'3 рівні, 3 побічні місії, 1 фінал.',leaves:['valent','mykola'],stats:{ear:15,grat:10},item:['📦','Скриня Валентини й Миколи'],legend:true,need:'tm',
-  npc:'Знайшов скриню? Код простий: порахуй, скільки частин у цій грі.',
-  replies:[['Рівні, місії, фінал…','hands','Саме так! Три рівні, три побічні місії й один фінал. Ти вже думаєш як справжній шифрувальник.'],
-           ['Дай підказку!','ear','Підказка на скрині: рівні, побічні місії та фінал. Порахуй і набери.'],
+ {id:'valent',z:'time',e:'🧰',t:'Скриня на горищі',who:'Прабабуся Валентина і прадід Микола',av:'🧓',place:'Горище',game:'chest',qs:[['На скількох заводах працювали родичі Тимофія? (фенольний, маргариновий, молокозавод)',3],['Скільки пар прабабусь і прадідусів у Машині часу?',4],['Скільки в Тимофія рідних братів?',1]],leaves:['valent','mykola'],stats:{ear:15,grat:10},item:['📦','Скриня Валентини й Миколи'],need:'tm',
+  npc:'Знайшов скриню? Замок відкриється, якщо відповіси на три питання про нашу родину. Кожна відповідь — одна цифра коду.',
+  replies:[['Я знаю свою родину!','hands','Тоді вперед! Подумай про бабусь, дідусів і їхню роботу.'],
+           ['Дай підказку!','ear','Згадай, де працювали Оля, Наташа й Люба. А ще порахуй пари прабабусь і прадідусів на цьому рівні.'],
            ['Спробую вгадати','res','Дерзай! Помилка — теж крок до розгадки.']],
-  how:'Підбери код із 3 цифр. Підказка: <b>3 рівні, 3 побічні місії, 1 фінал</b>.'},
- {id:'galya',z:'time',e:'🗝️',t:'Друга скриня',who:'Прабабуся Галина і прадід Михайло',av:'🧓',place:'Горище · легенда',game:'chest',code:[4,4,2],hint:'4 шкали, 4 пари прадідусів, 2 заводи.',leaves:['galya','myhailo'],stats:{res:10,ear:10,grat:5},item:['🗝️','Скриня Галини й Михайла'],legend:true,need:'tm',
-  npc:'Ще одна скриня. Тут рахуй шкали, пари і заводи.',
-  replies:[['Шкали — чотири!','hands','Є перша цифра! Тепер пари прадідусів, потім заводи.'],
-           ['Ще раз прочитаю підказку','ear','Правильно, увага відкриває замки.'],
+  how:'Дай відповідь на <b>3 питання</b> і набери їх цифрами на замку. Правильна цифра підсвітиться.'},
+ {id:'galya',z:'time',e:'🗝️',t:'Друга скриня',who:'Прабабуся Галина і прадід Михайло',av:'🧓',place:'Горище',game:'chest',qs:[['Скільки шкал характеру має Тимофій?',4],['Скільки родичів працювали на шахті? (рятувальник, прабабуся і прадід)',3],['Скільки в Тимофія бабусь?',2]],leaves:['galya','myhailo'],stats:{res:10,ear:10,grat:5},item:['🗝️','Скриня Галини й Михайла'],need:'tm',
+  npc:'Ще одна скриня, і питання тепер хитріші. Порахуй уважно, і замок піддасться.',
+  replies:[['Шкали я пам’ятаю!','hands','Є перша цифра! Тепер шахта і бабусі.'],
+           ['Ще раз подумаю','ear','Правильно, увага відкриває замки.'],
            ['Готово, відкриваю','res','Тоді відкривай: упевненість теж частина коду.']],
-  how:'Код із 3 цифр. Підказка: <b>4 шкали, 4 пари прадідусів, 2 заводи</b>.'},
+  how:'Дай відповідь на <b>3 питання</b> і набери їх цифрами на замку. Правильна цифра підсвітиться.'},
  {id:'xmas',z:'season',e:'🕯️',t:'Кутя зі свічкою',who:'Дідусь Вітя',av:'👴',place:'Різдвяний стіл',game:'order',leaves:[],stats:{grat:10},item:['🕯️','Різдвяна свічка'],
   npc:'Різдво. Готуємо кутю разом, а коли сядемо — я запалю свічку й ми згадаємо всіх рідних.',
   replies:[['Пам’ятаю колядки!','grat','Тоді заспіваємо разом! «Добрий вечір тобі, пане господарю». Свічка горить, а фото рідних оживають.'],
@@ -870,11 +876,13 @@ const GAMES={
     x.font='26px serif';x.fillText('🔦',cx,cy);x.textAlign='center';raf=requestAnimationFrame(draw)};raf=requestAnimationFrame(draw);
   S.cleanup=()=>{cancelAnimationFrame(raf);removeEventListener('keydown',kd)}},
 
- chest(ctx){const box=ctx.box,code=ctx.m.code;let v=[0,0,0];
-  box.innerHTML=`<div style="font-size:64px">📦</div><div class="wheels" id="wl"></div><button class="btn" id="open"><span>Відкрити</span></button><div class="hint">Підказка: ${ctx.m.hint}</div>`;
-  v.forEach((_,i)=>{const w=el('div','wh',`<button data-u>▲</button><div class="d">0</div><button data-dn>▼</button>`);const d=w.querySelector('.d');
-    w.querySelector('[data-u]').onclick=()=>{v[i]=(v[i]+1)%10;d.textContent=v[i];sfx.click()};w.querySelector('[data-dn]').onclick=()=>{v[i]=(v[i]+9)%10;d.textContent=v[i];sfx.click()};$('#wl').appendChild(w)});
-  $('#open').onclick=()=>{if(v.join()===code.join()){sfx.ok();ctx.win()}else{ctx.hurt(4);$('#wl').classList.add('shake');setTimeout(()=>$('#wl').classList.remove('shake'),400)}}},
+ chest(ctx){const box=ctx.box,Q=ctx.m.qs;const v=Q.map(()=>0),ok=Q.map(()=>false);
+  box.innerHTML=`<div style="font-size:56px">📦</div><div class="chqs" id="cq"></div><button class="btn" id="open"><span>Відкрити</span></button>`;
+  Q.forEach((q,i)=>{const r=el('div','chq',`<div class="chn">${i+1}</div><div class="cht">${q[0]}</div><div class="wh"><button data-u>▲</button><div class="d">0</div><button data-dn>▼</button></div>`);
+    const d=r.querySelector('.d');const set=n=>{v[i]=(n+10)%10;d.textContent=v[i];r.classList.remove('good');sfx.click()};
+    r.querySelector('[data-u]').onclick=()=>{if(!ok[i])set(v[i]+1)};r.querySelector('[data-dn]').onclick=()=>{if(!ok[i])set(v[i]-1)};$('#cq').appendChild(r)});
+  $('#open').onclick=()=>{let all=true;$$('#cq .chq').forEach((r,i)=>{if(v[i]===Q[i][1]){ok[i]=true;r.classList.add('good')}else{all=false;r.classList.remove('good')}});
+    if(all){sfx.ok();ctx.win()}else{ctx.hurt(4);$('#cq').classList.add('shake');setTimeout(()=>$('#cq').classList.remove('shake'),400);toast('Не всі цифри правильні. Правильні підсвітились')}}},
 
  branches(ctx){const box=ctx.box;let n=0;const E=['🌿','🌼','🍃','🌾','🌸','🌿'],P=[[12,30],[34,62],[56,28],[78,60],[92,30],[50,76]];
   box.innerHTML=`<div class="room" id="rm"><div style="position:absolute;inset:0;display:grid;place-items:center;font-size:86px;opacity:.2">🏠</div></div><div class="hint" id="bh">0 / 6</div>`;
