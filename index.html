@@ -374,6 +374,13 @@ button{font-family:inherit;color:inherit;cursor:pointer;border:0;background:none
 .lrow .ln{opacity:.55;font-size:12px}.lrow b{color:#ffd23f}
 .lrow.bad{border-color:#ff9a3c;background:#5a2a10;box-shadow:0 0 14px #ff9a3c88}.lrow.bad b{text-decoration:line-through;color:#ff9a3c}
 .lrow.no{animation:shake .4s;border-color:var(--pink)}
+
+.gtray{display:flex;gap:12px;justify-content:center;align-items:center;flex-wrap:wrap}
+.gbtn{background:#ffffff12;border:2px solid #fff4;border-radius:12px;padding:6px;cursor:pointer;transition:.2s}
+.gbtn:hover{background:#ffffff26}.gbtn.sel{border-color:#ffd23f;box-shadow:0 0 16px #ffd23f88;transform:translateY(-4px)}
+.gbtn.used{opacity:.25;pointer-events:none}.gbtn.no{animation:shake .4s}
+.gr.spin{animation:gspin 3s linear infinite}@keyframes gspin{to{transform:rotate(360deg)}}
+@keyframes ring{25%{transform:rotate(-14deg)}75%{transform:rotate(14deg)}}#bell text{transform-box:fill-box;transform-origin:50% 10%}
 </style>
 </head>
 <body>
@@ -553,12 +560,12 @@ const M=[
            ['А що тут не так?','ear','Подивись уважно на рахунки: десь сума не сходиться. Знайдеш три помилки — розкажу, за що я дякую щодня.'],
            ['Розкажи ще','grat','Тоді слухай: щоранку я записую три речі, за які вдячна. Навіть дрібні. Це змінює весь день.']],
   how:'Перевір рахунки й знайди <b>3 помилки</b>: рядки, де сума пораховано неправильно.'},
- {id:'vitya',z:'work',e:'🔧',t:'Золоті руки',who:'Дідусь Вітя',av:'👴',place:'Майстерня',game:'order',leaves:['vitya'],stats:{hands:25},item:['🔧','Гайковий ключ'],
+ {id:'vitya',z:'work',e:'🔧',t:'Золоті руки',who:'Дідусь Вітя',av:'👴',place:'Майстерня',game:'gears',leaves:['vitya'],stats:{hands:25},item:['🔧','Гайковий ключ'],
   npc:'Працювати треба не лише головою, а й руками. Збери механізм по порядку.',
   replies:[['Я спробую!','res','Спробуй. Хто пробує, той вчиться. А ще пам’ятай: не той багатий, хто має багато грошей, а той, хто має добру сім’ю.'],
            ['А можна без інструкції?','hands','Можна, але з порядком швидше. Хто збирає по черзі, той не гальмує.'],
            ['Допоможеш?','grat','Допоможу, але руки твої. Разом ми сила. Добра сім’я — це найбільше багатство.']],
-  how:'Тисни шестірні у порядку <b>1 → 4</b>.',order:['Шестірня 1','Шестірня 2','Шестірня 3','Шестірня 4'],cols:4},
+  how:'Збери механізм: постав кожну шестірню на вісь з <b>таким самим кольоровим маркером і розміром кільця</b>. Щоб зуби зчепились, розмір має збігатись.'},
  {id:'natasha',z:'work',e:'🧪',t:'Лабораторія',who:'Бабуся Наташа',av:'👵',place:'Маргариновий завод · лабораторія',game:'simon',leaves:['natasha'],stats:{ear:10,hands:10},item:['🥼','Бейдж лаборанта'],
   npc:'У лабораторії головне — точність. Повтори послідовність колб.',
   replies:[['Запам’ятаю!','hands','Запам’ятовуй по порядку, без поспіху. Точність починається зі спокою.'],
@@ -805,6 +812,24 @@ const GAMES={
     else{b.classList.add('no');setTimeout(()=>b.classList.remove('no'),500);ctx.hurt(4);toast('Тут усе сходиться')}});
   function gratitude(){$('#lg').style.display='none';$('#ah').textContent='Щоденник вдячності: обери три «дякую»';const ch=$('#ch');let sel=0;
     ['Дякую за ранок','Дякую за їжу','Дякую за родину','Дякую за теплу хату','Дякую за друзів','Дякую за здоров’я'].forEach(t=>{const c=el('button','chip',t);c.onclick=()=>{if(c.classList.contains('sel'))return;c.classList.add('sel');sfx.leaf();if(++sel===3)ctx.win()};ch.appendChild(c)})}},
+
+ gears(ctx){const box=ctx.box;
+  const R=[56,88,44,72],COL=['#ff3d9a','#2de2d0','#ffd23f','#8a5bff'],cy=125;
+  const cx=[];R.forEach((r,i)=>cx.push(i?cx[i-1]+R[i-1]+r:90));
+  const gear=(id,x,cls,dir,cy=125)=>{const r=R[id],n=Math.round(r/4.2),c=2*Math.PI*r,d=c/(n*2);
+   return `<g class="gr ${cls||''}" data-d="${dir||1}" style="transform-origin:${x}px ${cy}px"><circle cx="${x}" cy="${cy}" r="${r}" fill="none" stroke="${COL[id]}" stroke-width="12" stroke-dasharray="${d} ${d}"/><circle cx="${x}" cy="${cy}" r="${r-6}" fill="${COL[id]}" fill-opacity=".28" stroke="${COL[id]}" stroke-width="3"/><circle cx="${x}" cy="${cy}" r="${Math.max(10,r*.28)}" fill="#12062a" stroke="${COL[id]}" stroke-width="3"/><path d="M${x} ${cy-r+12}L${x} ${cy-r*.36}" stroke="#fff" stroke-width="4" stroke-linecap="round"/></g>`};
+  const slots=R.map((r,i)=>`<g class="sl" data-i="${i}" style="cursor:pointer"><circle cx="${cx[i]}" cy="${cy}" r="${r}" fill="#ffffff0d" stroke="${COL[i]}" stroke-width="3" stroke-dasharray="7 6"/><circle cx="${cx[i]}" cy="${cy}" r="8" fill="${COL[i]}"/><circle cx="${cx[i]}" cy="${cy}" r="${r+2}" fill="transparent"/></g>`).join('');
+  const W=cx[3]+R[3]+110;
+  box.innerHTML=`<svg id="gsv" viewBox="0 0 ${W} 250" style="width:min(680px,98%);border:2px solid #fff4;border-radius:12px;background:linear-gradient(180deg,#2a1260,#0d2a4a)"><text x="${cx[0]-34}" y="22" fill="#ffd23f" font-size="15" font-weight="700">⚙️ РУШІЙ</text><path d="M${cx[0]-60} 40q6 -12 22 -12" stroke="#ffd23f" stroke-width="3" fill="none"/><line x1="${cx[0]}" y1="${cy}" x2="${cx[3]}" y2="${cy}" stroke="#ffffff33" stroke-width="6"/>${slots}<g id="pl"></g><g id="bell"><text x="${cx[3]+R[3]+50}" y="${cy+16}" font-size="46" text-anchor="middle" opacity=".45">🔔</text></g></svg><div class="hint" id="gh">Обери шестірню внизу, потім торкнись осі з таким самим кільцем</div><div class="gtray" id="gt"></div>`;
+  const order=shuffle([0,1,2,3]);let sel=null,placed=0;const used={};
+  order.forEach(id=>{const r=R[id],sz=r*.95+12;const b=el('button','gbtn',`<svg viewBox="0 0 ${2*r+20} ${2*r+20}" width="${sz}" height="${sz}">${gear(id,r+10,'',1,r+10)}</svg>`);
+   b.dataset.id=id;b.onclick=()=>{if(used[id])return;sfx.click();$$('#gt .gbtn').forEach(x=>x.classList.remove('sel'));b.classList.add('sel');sel=id};$('#gt').appendChild(b)});
+  $$('#gsv .sl').forEach(g=>g.onclick=()=>{const i=+g.dataset.i;if(g.dataset.d)return;
+    if(sel===null){toast('Спочатку обери шестірню внизу');return}
+    if(sel===i){g.dataset.d=1;used[i]=1;$('#pl').insertAdjacentHTML('beforeend',gear(i,cx[i],'put',i%2?-1:1));g.style.display='none';
+      const bb=$(`#gt .gbtn[data-id="${i}"]`);bb.classList.remove('sel');bb.classList.add('used');sel=null;sfx.ok();placed++;
+      if(placed===4){$('#gh').textContent='Механізм зібрано! Дивись, як він крутиться';$$('#pl .gr').forEach(x=>{x.classList.add('spin');x.style.animationDirection=x.dataset.d==='1'?'normal':'reverse'});$('#bell text').setAttribute('opacity','1');$('#bell text').style.animation='ring .4s ease-in-out 4';sfx.win&&0;setTimeout(()=>ctx.win(),2200)}}
+    else{ctx.hurt(5);toast('Не збігається розмір. Зуби не зчепились');const gb=$(`#gt .gbtn[data-id="${sel}"]`);gb.classList.add('no');setTimeout(()=>gb.classList.remove('no'),500)}})},
 
  order(ctx){const m=ctx.m,box=ctx.box;let next=0;const items=m.order.map((t,i)=>({t,i}));
   box.innerHTML=`<div class="cards" style="grid-template-columns:repeat(${m.cols||2},1fr)" id="oc"></div>`;
